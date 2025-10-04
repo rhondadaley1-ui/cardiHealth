@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2025 rhondadaley1-ui
+Copyright (c) 2025 DHStx Healthcare - Cardivya
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,25 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+HIPAA COMPLIANCE NOTICE:
+
+This software is designed to handle Protected Health Information (PHI) and must
+be deployed and operated in compliance with the Health Insurance Portability and
+Accountability Act (HIPAA) and related regulations. Users of this software are
+responsible for ensuring their implementation meets all applicable regulatory
+requirements.
+
+Key compliance requirements include but are not limited to:
+- Encryption of PHI at rest and in transit
+- Access controls and authentication
+- Audit logging of all PHI access
+- Business Associate Agreements with service providers
+- Regular security assessments and risk analysis
+- Incident response procedures
+- Staff training on HIPAA requirements
+
+For more information on HIPAA compliance, see SECURITY.md and consult with
+qualified legal and compliance professionals.

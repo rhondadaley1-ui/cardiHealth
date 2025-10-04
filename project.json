@@ -1,0 +1,136 @@
+{
+  "project_name": "Cardivya",
+  "repository_name": "cardiHealth",
+  "tier": 1,
+  "status": "active",
+  "lifecycle_stage": "prototyping",
+  "owner": "Rhonda Daley",
+  "co_founders": [
+    "Rhonda Daley (CEO)",
+    "Derrick Daley (CFO)",
+    "Dr. Desmond Daley, MD (CTO & Co-Founder)"
+  ],
+  "division": "DHStx Healthcare",
+  "product_type": "Core Platform",
+  "created": "2025-10-04",
+  "last_update": "2025-10-04",
+  "version": "0.1.0",
+  "description": "AI-powered cardiovascular health platform designed to monitor heart health, provide personalized guidance, and promote lasting healthy habits through evidence-driven behavioral science and cutting-edge technology.",
+  "demo_url": "https://cardivya.com",
+  "notion_url": "https://www.notion.so/0cceb7c1a6d04f798733d089b6d4e33d",
+  "sla": {
+    "uptime_target": "99.9%",
+    "response_time_target": "< 5m",
+    "mttr_target": "< 1h"
+  },
+  "risk_score": "medium",
+  "priority": "high",
+  "compliance_refs": [
+    "HIPAA",
+    "WCAG 2.1 Level AA",
+    "SPDX",
+    "OWASP Top 10"
+  ],
+  "tech_stack": {
+    "frontend": ["React", "Next.js", "TypeScript"],
+    "backend": ["Node.js", "Python", "Flask"],
+    "database": ["PostgreSQL", "MongoDB"],
+    "cloud": ["AWS Healthcare", "Google Cloud Healthcare API"],
+    "ai_ml": ["TensorFlow", "PyTorch"],
+    "analytics": ["Mixpanel", "Amplitude", "Segment"]
+  },
+  "integrations": {
+    "wearables": [
+      "Apple Health",
+      "Google Fit",
+      "Fitbit",
+      "Garmin",
+      "Whoop",
+      "Samsung Health",
+      "Oura Ring"
+    ],
+    "medical_devices": [
+      "Omron",
+      "Withings",
+      "QardioArm",
+      "KardiaMobile",
+      "Apple Watch",
+      "Dexcom",
+      "FreeStyle Libre"
+    ],
+    "ehr_systems": ["Epic", "Cerner", "Allscripts", "FHIR API", "HL7"],
+    "laboratory": ["Quest Diagnostics", "LabCorp", "Sonora Quest"],
+    "pharmacy": ["Surescripts", "RxNav"],
+    "telemedicine": ["Zoom Healthcare", "Teladoc", "Amwell", "Doximity"],
+    "payment": ["Stripe", "PayPal", "HSA/FSA"]
+  },
+  "target_audience": ["Patients", "Clinicians", "Health-conscious consumers"],
+  "revenue_model": "Freemium SaaS, B2C, Telehealth",
+  "financial_projections": {
+    "2025": {
+      "arr": "$1.74M",
+      "users": 10000,
+      "mrr": "$145K"
+    },
+    "2027": {
+      "arr": "$52M"
+    },
+    "2030": {
+      "arr": "$209M",
+      "users": 1000000,
+      "exit_valuation": "$1B"
+    }
+  },
+  "timeline": {
+    "mvp": "6 weeks",
+    "uat": "3 weeks",
+    "beta_launch": "Q2 2025",
+    "public_launch": "2025",
+    "profitability": "2027"
+  },
+  "investment": {
+    "seed_round": "$500K",
+    "equity_offered": "10%",
+    "use_of_funds": [
+      "Platform scaling",
+      "AI development",
+      "Marketing",
+      "Compliance",
+      "Team expansion"
+    ]
+  },
+  "market_opportunity": {
+    "tam": "$150B",
+    "chronic_disease_market": "$12B by 2030"
+  },
+  "key_features": [
+    "24/7 monitoring with early warning detection",
+    "Behavior change engine for lasting habits",
+    "Gamified motivation features",
+    "Comprehensive health dashboard",
+    "AI-powered analytics",
+    "Telemedicine integration",
+    "Lab results integration",
+    "Personalized recommendations"
+  ],
+  "competitive_advantages": [
+    "Deep integration with health data sources",
+    "Clinical validation by healthcare professionals",
+    "Adaptive interventions based on user profiles",
+    "Evidence-driven innovation approach",
+    "Holistic approach combining monitoring, guidance, and motivation"
+  ],
+  "tags": ["healthcare", "ai", "cardiovascular", "telemedicine", "wearables", "hipaa", "saas"],
+  "github_topics": [
+    "healthcare",
+    "ai",
+    "cardiovascular-health",
+    "telemedicine",
+    "wearables",
+    "hipaa-compliant",
+    "saas",
+    "digital-health",
+    "behavioral-health",
+    "preventive-care"
+  ]
+}

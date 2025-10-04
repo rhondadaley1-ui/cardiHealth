@@ -1,0 +1,110 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: cardivya-postgres
+    environment:
+      POSTGRES_DB: cardivya
+      POSTGRES_USER: cardivya_user
+      POSTGRES_PASSWORD: cardivya_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cardivya_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: cardivya-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MongoDB Document Store
+  mongodb:
+    image: mongo:7
+    container_name: cardivya-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: cardivya_user
+      MONGO_INITDB_ROOT_PASSWORD: cardivya_password
+      MONGO_INITDB_DATABASE: cardivya
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/cardivya --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # InfluxDB Time-Series Database
+  influxdb:
+    image: influxdb:2.7-alpine
+    container_name: cardivya-influxdb
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: cardivya_user
+      DOCKER_INFLUXDB_INIT_PASSWORD: cardivya_password
+      DOCKER_INFLUXDB_INIT_ORG: cardivya
+      DOCKER_INFLUXDB_INIT_BUCKET: health_metrics
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: cardivya-dev-token
+    ports:
+      - "8086:8086"
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Application (uncomment when ready to run)
+  # app:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   container_name: cardivya-app
+  #   environment:
+  #     NODE_ENV: development
+  #     DATABASE_URL: postgresql://cardivya_user:cardivya_password@postgres:5432/cardivya
+  #     REDIS_URL: redis://redis:6379
+  #     MONGODB_URL: mongodb://cardivya_user:cardivya_password@mongodb:27017/cardivya
+  #     INFLUXDB_URL: http://influxdb:8086
+  #   ports:
+  #     - "3000:3000"
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #     redis:
+  #       condition: service_healthy
+  #     mongodb:
+  #       condition: service_healthy
+  #     influxdb:
+  #       condition: service_healthy
+  #   volumes:
+  #     - ./src:/app/src
+  #     - ./node_modules:/app/node_modules
+
+volumes:
+  postgres_data:
+  redis_data:
+  mongodb_data:
+  influxdb_data:
+
+networks:
+  default:
+    name: cardivya-network
