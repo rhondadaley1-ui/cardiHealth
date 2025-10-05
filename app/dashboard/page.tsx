@@ -1,4 +1,11 @@
 import MainNav from '../components/MainNav'
+import { QuickAccessGrid } from '../components/dashboard/QuickAccessGrid'
+import { MedicationsSection } from '../components/dashboard/MedicationsSection'
+import { AppointmentsSection } from '../components/dashboard/AppointmentsSection'
+import { SymptomLogger } from '../components/dashboard/SymptomLogger'
+import { LabResultsSection } from '../components/dashboard/LabResultsSection'
+import { AIAgentHub } from '../components/dashboard/AIAgentHub'
+import { EmergencyResponseCard } from '../components/dashboard/EmergencyResponseCard'
 
 const biometrics = [
   {
@@ -24,6 +31,30 @@ const biometrics = [
     value: '92 mg/dL',
     change: '-12 mg/dL',
     status: 'Trending down',
+  },
+  {
+    label: 'Oxygen Saturation',
+    value: '98%',
+    change: '+1%',
+    status: 'Stable',
+  },
+  {
+    label: 'Glucose (fasting)',
+    value: '92 mg/dL',
+    change: '-6 mg/dL',
+    status: 'Improving',
+  },
+  {
+    label: 'Weight',
+    value: '148 lb',
+    change: '-1.2 lb',
+    status: 'Progressing',
+  },
+  {
+    label: 'Sleep Quality Score',
+    value: '84 / 100',
+    change: '+4 pts',
+    status: 'Rested',
   },
 ]
 
@@ -124,6 +155,8 @@ export default function DashboardPage() {
           </div>
         </header>
 
+        <QuickAccessGrid />
+
         <section className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {biometrics.map((metric) => (
             <div
@@ -201,6 +234,14 @@ export default function DashboardPage() {
           </aside>
         </section>
 
+        <MedicationsSection />
+
+        <AppointmentsSection />
+
+        <SymptomLogger />
+
+        <LabResultsSection />
+
         <section className="mt-12 grid gap-6 lg:grid-cols-[1.5fr,1fr]">
           <div className="rounded-3xl bg-white p-8 shadow-sm shadow-teal-900/5">
             <h2 className="text-xl font-semibold text-slate-900">Today’s Timeline</h2>
@@ -229,6 +270,10 @@ export default function DashboardPage() {
             </ul>
           </div>
         </section>
+
+        <AIAgentHub />
+
+        <EmergencyResponseCard />
 
         <section className="mt-12 overflow-hidden rounded-3xl bg-brand-teal p-10 text-white shadow-brand-lg">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
