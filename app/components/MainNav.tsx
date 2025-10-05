@@ -43,7 +43,7 @@ export function MainNav() {
           </Link>
         </div>
         <Link
-          href="/#sign-in"
+          href="/signin"
           className="inline-flex items-center rounded-full bg-brand-teal px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-teal-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal/40"
         >
           Sign In
