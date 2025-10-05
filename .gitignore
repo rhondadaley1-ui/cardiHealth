@@ -60,6 +60,7 @@ temp/
 *.tmp
 *.bak
 *.cache
+tsconfig.tsbuildinfo
 
 # OS files
 Thumbs.db

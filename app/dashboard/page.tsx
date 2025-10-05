@@ -103,22 +103,22 @@ const timeline = [
 
 export default function DashboardPage() {
   return (
-    <main className="min-h-screen bg-[#F5F5F0] text-slate-800">
+    <main id="main-content" className="min-h-screen bg-brand-cream text-slate-800">
       <MainNav />
       <div className="mx-auto max-w-6xl px-4 py-12">
         <header className="flex flex-col gap-6 rounded-3xl bg-white/80 p-8 shadow-sm shadow-teal-900/5 backdrop-blur md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-[#F77B72]">Patient Dashboard</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-brand-coral">Patient Dashboard</p>
             <h1 className="mt-3 text-3xl font-semibold text-slate-900 md:text-4xl">Welcome back, Maya</h1>
             <p className="mt-4 max-w-2xl text-base text-slate-600">
               Your cardiovascular plan is adapting in real-time. Review today’s biometrics, check in with your care team, and stay ahead of risk with Cardivya’s AI-guided insights.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <button className="inline-flex items-center justify-center rounded-full bg-[#17B5B5] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-teal-900/15 transition-transform hover:-translate-y-0.5 hover:bg-[#139292]">
+            <button className="inline-flex items-center justify-center rounded-full bg-brand-teal px-6 py-3 text-sm font-semibold text-white shadow-brand-lg transition-transform hover:-translate-y-0.5 hover:bg-brand-teal-dark">
               Calculate Today’s Risk
             </button>
-            <button className="inline-flex items-center justify-center rounded-full border border-[#E66D64] px-6 py-3 text-sm font-semibold text-[#E66D64] transition-colors hover:bg-[#FCE8E6]">
+            <button className="inline-flex items-center justify-center rounded-full border border-brand-coral-deep px-6 py-3 text-sm font-semibold text-brand-coral-deep transition-colors hover:bg-brand-blush">
               Share with Care Team
             </button>
           </div>
@@ -128,11 +128,11 @@ export default function DashboardPage() {
           {biometrics.map((metric) => (
             <div
               key={metric.label}
-              className="rounded-2xl bg-white p-6 shadow-sm shadow-teal-900/5 ring-1 ring-teal-100"
+              className="rounded-2xl bg-white p-6 shadow-sm shadow-teal-900/5 ring-1 ring-brand-seafoam"
             >
               <p className="text-sm font-medium text-slate-500">{metric.label}</p>
               <p className="mt-4 text-3xl font-semibold text-slate-900">{metric.value}</p>
-              <p className="mt-2 text-sm font-semibold text-[#17B5B5]">{metric.change}</p>
+              <p className="mt-2 text-sm font-semibold text-brand-teal">{metric.change}</p>
               <p className="mt-1 text-xs uppercase tracking-wide text-slate-400">{metric.status}</p>
             </div>
           ))}
@@ -143,12 +143,12 @@ export default function DashboardPage() {
             <div className="rounded-3xl bg-white p-8 shadow-sm shadow-teal-900/5">
               <div className="flex items-center justify-between">
                 <h2 className="text-xl font-semibold text-slate-900">Lifestyle Rhythm</h2>
-                <span className="rounded-full bg-[#E8FBFB] px-3 py-1 text-xs font-semibold text-[#139292]">Optimal</span>
+                <span className="rounded-full bg-brand-seafoam px-3 py-1 text-xs font-semibold text-brand-teal-dark">Optimal</span>
               </div>
               <div className="mt-6 space-y-4">
                 {lifestyleInsights.map((insight) => (
-                  <div key={insight.title} className="rounded-2xl border border-teal-100/70 bg-[#FAFDFD] p-5">
-                    <h3 className="text-sm font-semibold text-[#17B5B5]">{insight.title}</h3>
+                  <div key={insight.title} className="rounded-2xl border border-brand-seafoam/70 bg-brand-foam p-5">
+                    <h3 className="text-sm font-semibold text-brand-teal">{insight.title}</h3>
                     <p className="mt-2 text-sm text-slate-600">{insight.detail}</p>
                   </div>
                 ))}
@@ -159,12 +159,12 @@ export default function DashboardPage() {
               <h2 className="text-xl font-semibold text-slate-900">Care Plan Actions</h2>
               <div className="mt-6 grid gap-4 md:grid-cols-3">
                 {carePlanTasks.map((task) => (
-                  <div key={task.title} className="flex flex-col justify-between rounded-2xl border border-[#FCE8E6] bg-[#FFF8F6] p-5">
+                  <div key={task.title} className="flex flex-col justify-between rounded-2xl border border-brand-blush bg-brand-sand p-5">
                     <div>
-                      <h3 className="text-sm font-semibold text-[#E66D64]">{task.title}</h3>
+                      <h3 className="text-sm font-semibold text-brand-coral-deep">{task.title}</h3>
                       <p className="mt-2 text-sm text-slate-600">{task.description}</p>
                     </div>
-                    <button className="mt-4 inline-flex items-center justify-start gap-2 text-sm font-semibold text-[#E66D64] transition-colors hover:text-[#c75249]">
+                    <button className="mt-4 inline-flex items-center justify-start gap-2 text-sm font-semibold text-brand-coral-deep transition-colors hover:text-brand-coral">
                       {task.action}
                       <span aria-hidden>→</span>
                     </button>
@@ -175,7 +175,7 @@ export default function DashboardPage() {
           </div>
 
           <aside className="space-y-6">
-            <div className="rounded-3xl bg-[#17B5B5] p-8 text-white shadow-lg shadow-teal-900/20">
+            <div className="rounded-3xl bg-brand-teal p-8 text-white shadow-brand-lg">
               <h2 className="text-xl font-semibold">Today’s Readiness</h2>
               <p className="mt-4 text-4xl font-semibold">87%</p>
               <p className="mt-2 text-sm text-teal-50">
@@ -190,10 +190,10 @@ export default function DashboardPage() {
               <h2 className="text-xl font-semibold text-slate-900">Care Team</h2>
               <ul className="mt-5 space-y-4">
                 {careTeam.map((member) => (
-                  <li key={member.name} className="rounded-2xl border border-teal-100/70 p-4">
+                  <li key={member.name} className="rounded-2xl border border-brand-seafoam/70 p-4">
                     <p className="text-sm font-semibold text-slate-900">{member.name}</p>
                     <p className="text-xs uppercase tracking-wide text-slate-400">{member.role}</p>
-                    <p className="mt-2 text-xs font-medium text-[#17B5B5]">{member.nextTouchpoint}</p>
+                    <p className="mt-2 text-xs font-medium text-brand-teal">{member.nextTouchpoint}</p>
                   </li>
                 ))}
               </ul>
@@ -207,8 +207,8 @@ export default function DashboardPage() {
             <div className="mt-6 space-y-6 border-l border-dashed border-teal-200 pl-6">
               {timeline.map((entry) => (
                 <div key={entry.time} className="relative">
-                  <span className="absolute -left-3 top-1.5 inline-flex h-3 w-3 rounded-full bg-[#17B5B5]" aria-hidden />
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#17B5B5]">{entry.time}</p>
+                  <span className="absolute -left-3 top-1.5 inline-flex h-3 w-3 rounded-full bg-brand-teal" aria-hidden />
+                  <p className="text-xs font-semibold uppercase tracking-wide text-brand-teal">{entry.time}</p>
                   <p className="mt-1 text-sm font-semibold text-slate-900">{entry.title}</p>
                   <p className="mt-1 text-sm text-slate-600">{entry.description}</p>
                 </div>
@@ -221,16 +221,16 @@ export default function DashboardPage() {
             <p className="mt-2 text-sm text-slate-600">Real-time sync across wearables, labs, and telemedicine partners.</p>
             <ul className="mt-6 grid gap-3">
               {integrations.map((service) => (
-                <li key={service} className="flex items-center justify-between rounded-2xl border border-teal-100/70 bg-[#FAFDFD] px-4 py-3">
+                <li key={service} className="flex items-center justify-between rounded-2xl border border-brand-seafoam/70 bg-brand-foam px-4 py-3">
                   <span className="text-sm font-semibold text-slate-700">{service}</span>
-                  <span className="text-xs font-semibold uppercase tracking-wide text-[#17B5B5]">Live</span>
+                  <span className="text-xs font-semibold uppercase tracking-wide text-brand-teal">Live</span>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        <section className="mt-12 overflow-hidden rounded-3xl bg-[#17B5B5] p-10 text-white shadow-lg shadow-teal-900/20">
+        <section className="mt-12 overflow-hidden rounded-3xl bg-brand-teal p-10 text-white shadow-brand-lg">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.35em] text-teal-100">Next best step</p>
@@ -240,7 +240,7 @@ export default function DashboardPage() {
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <button className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#17B5B5] shadow-sm transition hover:bg-teal-50">
+              <button className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand-teal shadow-sm transition hover:bg-brand-seafoam">
                 Schedule Visit
               </button>
               <button className="inline-flex items-center justify-center rounded-full border border-white/70 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">

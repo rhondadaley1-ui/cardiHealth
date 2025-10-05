@@ -1,4 +1,5 @@
 import MainNav from './components/MainNav'
+import WaitlistForm from './components/WaitlistForm'
 
 const heroImageUrl =
   "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=80"
@@ -75,7 +76,7 @@ const founderProfiles = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#F5F5F0] text-slate-800">
+    <main id="main-content" className="min-h-screen bg-brand-cream text-slate-800">
       <div className="relative">
         <MainNav />
 
@@ -88,7 +89,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-slate-900/65" aria-hidden />
           <div className="relative mx-auto flex max-w-6xl flex-col gap-12 px-4 py-24 md:flex-row md:items-center md:py-32">
             <div className="max-w-2xl text-white">
-              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-[#FCE8E6]">
+              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-brand-blush">
                 Your Heart's Intelligent Guardian
               </p>
               <h1 className="text-4xl font-semibold leading-tight text-white md:text-6xl">
@@ -100,14 +101,14 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
                 <a
-                  href="#risk-calculator"
-                  className="inline-flex items-center justify-center rounded-full bg-[#17B5B5] px-8 py-3 text-base font-semibold text-white shadow-lg shadow-teal-900/20 transition-transform hover:-translate-y-0.5 hover:bg-[#139292]"
+                  href="/risk-calculator"
+                  className="inline-flex items-center justify-center rounded-full bg-brand-teal px-8 py-3 text-base font-semibold text-white shadow-brand-lg transition-transform hover:-translate-y-0.5 hover:bg-brand-teal-dark"
                 >
                   Calculate Your Risk
                 </a>
                 <a
                   href="#waitlist"
-                  className="inline-flex items-center justify-center rounded-full border-2 border-[#F77B72] px-8 py-3 text-base font-semibold text-white transition-colors hover:bg-[#F77B72]/10"
+                  className="inline-flex items-center justify-center rounded-full border-2 border-brand-coral px-8 py-3 text-base font-semibold text-white transition-colors hover:bg-brand-coral/10"
                 >
                   Join the Waitlist
                 </a>
@@ -118,19 +119,19 @@ export default function Home() {
             </div>
             <div className="grid flex-1 grid-cols-1 gap-4 rounded-2xl bg-white/10 p-6 backdrop-blur-md md:grid-cols-2">
               <div className="rounded-xl bg-white/90 p-6 text-slate-700">
-                <p className="text-4xl font-semibold text-[#17B5B5]">86M</p>
+                <p className="text-4xl font-semibold text-brand-teal">86M</p>
                 <p className="mt-2 text-sm">
                   Adults in the U.S. are living with high cholesterol that increases cardiovascular risk.
                 </p>
               </div>
               <div className="rounded-xl bg-white/90 p-6 text-slate-700">
-                <p className="text-4xl font-semibold text-[#17B5B5]">19.9M</p>
+                <p className="text-4xl font-semibold text-brand-teal">19.9M</p>
                 <p className="mt-2 text-sm">
                   Lives lost globally to cardiovascular disease every year—85% due to heart attack or stroke.
                 </p>
               </div>
               <div className="rounded-xl bg-white/90 p-6 text-slate-700 md:col-span-2">
-                <p className="text-2xl font-semibold text-[#17B5B5]">We intervene before crisis strikes.</p>
+                <p className="text-2xl font-semibold text-brand-teal">We intervene before crisis strikes.</p>
                 <p className="mt-2 text-sm">
                   Real-time insights, compassionate coaching, and clinician collaboration keep you on a sustainable
                   path to heart health.
@@ -142,7 +143,7 @@ export default function Home() {
       </div>
 
       <section className="mx-auto max-w-4xl px-4 py-16" id="heart-whisperer">
-        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#17B5B5]">The Heart Whisperer</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-teal">The Heart Whisperer</p>
         <h2 className="mt-4 text-3xl font-semibold text-slate-900 md:text-4xl">
           Listening to subtle signals to transform cardiovascular outcomes
         </h2>
@@ -175,8 +176,8 @@ export default function Home() {
                 <li>• Care teams collaborate via secure telemedicine integrations.</li>
               </ul>
             </div>
-            <div className="rounded-3xl border border-teal-100 bg-[#F5FDFD] p-8 shadow-sm">
-              <h4 className="text-xl font-semibold text-[#17B5B5]">Cardivya Impact</h4>
+            <div className="rounded-3xl border border-brand-seafoam bg-brand-mist p-8 shadow-sm">
+              <h4 className="text-xl font-semibold text-brand-teal">Cardivya Impact</h4>
               <dl className="mt-6 grid grid-cols-1 gap-6 text-slate-700 sm:grid-cols-2">
                 <div>
                   <dt className="text-sm uppercase tracking-wide text-slate-500">Lab Sync</dt>
@@ -202,14 +203,14 @@ export default function Home() {
 
       <section className="mx-auto max-w-6xl px-4 py-16" id="ai-agents">
         <div className="mb-10 text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#17B5B5]">Your Heart, Your Way</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-teal">Your Heart, Your Way</p>
           <h3 className="mt-4 text-3xl font-semibold text-slate-900 md:text-4xl">
             Intelligent AI agents, compassionate coaches, measurable outcomes
           </h3>
         </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {featureHighlights.map((feature) => (
-            <div key={feature.title} className="rounded-2xl border border-teal-100 bg-white p-6 shadow-sm">
+            <div key={feature.title} className="rounded-2xl border border-brand-seafoam bg-white p-6 shadow-sm">
               <h4 className="text-xl font-semibold text-slate-900">{feature.title}</h4>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">{feature.description}</p>
             </div>
@@ -217,11 +218,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-[#0F6F6F] py-16" id="integrations">
+      <section className="bg-brand-teal-deep py-16" id="integrations">
         <div className="mx-auto max-w-6xl px-4 text-white">
           <div className="md:flex md:items-start md:justify-between">
             <div className="max-w-xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#FCE8E6]">
+              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-blush">
                 Connected Care Ecosystem
               </p>
               <h3 className="mt-4 text-3xl font-semibold md:text-4xl">
@@ -235,7 +236,7 @@ export default function Home() {
             <div className="mt-8 grid flex-1 gap-6 rounded-3xl bg-white/10 p-6 text-slate-900 backdrop-blur md:mt-0 md:grid-cols-2">
               {integrationCategories.map((category) => (
                 <div key={category.title} className="rounded-2xl bg-white/90 p-5">
-                  <h4 className="text-lg font-semibold text-[#17B5B5]">{category.title}</h4>
+                  <h4 className="text-lg font-semibold text-brand-teal">{category.title}</h4>
                   <ul className="mt-3 space-y-2 text-sm text-slate-700">
                     {category.items.map((item) => (
                       <li key={item}>• {item}</li>
@@ -260,15 +261,15 @@ export default function Home() {
               {["HIPAA", "GDPR", "CCPA", "SOC 2", "WCAG AA"].map((badge) => (
                 <span
                   key={badge}
-                  className="rounded-full border border-[#17B5B5] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#0F6F6F]"
+                  className="rounded-full border border-brand-teal bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wide text-brand-teal-deep"
                 >
                   {badge} Ready
                 </span>
               ))}
             </div>
           </div>
-          <div className="rounded-3xl border border-[#F8B0A8] bg-[#FFF8F7] p-8 shadow-sm">
-            <h4 className="text-xl font-semibold text-[#E66D64]">Behavior Change That Lasts</h4>
+          <div className="rounded-3xl border border-brand-rose bg-brand-sand p-8 shadow-sm">
+            <h4 className="text-xl font-semibold text-brand-coral-deep">Behavior Change That Lasts</h4>
             <p className="mt-3 text-sm text-slate-700">
               Achievement systems, micro-celebrations, and collaborative care plans keep you motivated. Earn milestones
               for consistent medication adherence, movement, and restorative sleep while your care team tracks progress
@@ -281,16 +282,16 @@ export default function Home() {
       <section className="bg-white py-16" id="founders">
         <div className="mx-auto max-w-6xl px-4">
           <div className="text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#17B5B5]">Meet the Founders</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-teal">Meet the Founders</p>
             <h3 className="mt-4 text-3xl font-semibold text-slate-900 md:text-4xl">
               Bridging clinical precision with human-centered design
             </h3>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {founderProfiles.map((founder) => (
-              <div key={founder.name} className="rounded-3xl border border-teal-100 bg-[#F5FDFD] p-6 shadow-sm">
+              <div key={founder.name} className="rounded-3xl border border-brand-seafoam bg-brand-mist p-6 shadow-sm">
                 <h4 className="text-xl font-semibold text-slate-900">{founder.name}</h4>
-                <p className="mt-2 text-sm font-medium text-[#17B5B5]">{founder.role}</p>
+                <p className="mt-2 text-sm font-medium text-brand-teal">{founder.role}</p>
                 <p className="mt-4 text-sm text-slate-700">{founder.bio}</p>
               </div>
             ))}
@@ -299,36 +300,25 @@ export default function Home() {
       </section>
 
       <section className="py-16" id="waitlist">
-        <div className="mx-auto max-w-5xl rounded-3xl bg-[#17B5B5] px-6 py-12 text-white shadow-xl">
+        <div className="mx-auto max-w-5xl rounded-3xl bg-brand-teal px-6 py-12 text-white shadow-brand-lg">
           <div className="mx-auto max-w-3xl text-center">
             <h3 className="text-3xl font-semibold md:text-4xl">Join the Cardivya Waitlist</h3>
             <p className="mt-4 text-lg text-teal-50">
               Be the first to experience our personalized cardiovascular journeys, from smart risk scoring to telemedicine
               visits with your care team.
             </p>
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
-              <a
-                href="mailto:hello@cardivya.com"
-                className="inline-flex items-center justify-center rounded-full bg-white px-8 py-3 text-base font-semibold text-[#17B5B5] shadow-sm transition-transform hover:-translate-y-0.5"
-              >
-                Email Our Team
-              </a>
-              <a
-                href="https://cardivya.com"
-                className="inline-flex items-center justify-center rounded-full border-2 border-white px-8 py-3 text-base font-semibold text-white transition-colors hover:bg-white/10"
-              >
-                Explore Product Vision
-              </a>
+            <div className="mt-8">
+              <WaitlistForm />
             </div>
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-teal-100 bg-white py-12" id="sign-in">
+      <footer className="border-t border-brand-seafoam bg-white py-12" id="sign-in">
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid gap-8 md:grid-cols-3">
             <div>
-              <a className="text-2xl font-semibold text-[#17B5B5]" href="#top">
+              <a className="text-2xl font-semibold text-brand-teal" href="#top">
                 Cardivya
               </a>
               <p className="mt-3 text-sm text-slate-600">Your Heart&apos;s Intelligent Guardian</p>
@@ -336,30 +326,30 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-2 gap-4 text-sm text-slate-600">
               <div className="space-y-2">
-                <a href="#blog" className="block hover:text-[#17B5B5]">
+                <a href="#blog" className="block hover:text-brand-teal">
                   Blog
                 </a>
-                <a href="#risk-calculator" className="block hover:text-[#17B5B5]">
+                <a href="/risk-calculator" className="block hover:text-brand-teal">
                   Risk Calculator
                 </a>
-                <a href="#integrations" className="block hover:text-[#17B5B5]">
+                <a href="#integrations" className="block hover:text-brand-teal">
                   Integrations
                 </a>
-                <a href="#ai-agents" className="block hover:text-[#17B5B5]">
+                <a href="#ai-agents" className="block hover:text-brand-teal">
                   AI Agents
                 </a>
               </div>
               <div className="space-y-2">
-                <a href="#founders" className="block hover:text-[#17B5B5]">
+                <a href="#founders" className="block hover:text-brand-teal">
                   Meet the Founders
                 </a>
-                <a href="#waitlist" className="block hover:text-[#17B5B5]">
+                <a href="#waitlist" className="block hover:text-brand-teal">
                   Join Waitlist
                 </a>
-                <a href="/api/health" className="block hover:text-[#17B5B5]">
+                <a href="/api/health" className="block hover:text-brand-teal">
                   API Health
                 </a>
-                <a href="https://github.com/dhstx/cardiHealth" className="block hover:text-[#17B5B5]">
+                <a href="https://github.com/dhstx/cardiHealth" className="block hover:text-brand-teal">
                   GitHub
                 </a>
               </div>
@@ -368,13 +358,13 @@ export default function Home() {
               <p className="font-semibold text-slate-900">Compliance</p>
               <p>HIPAA • GDPR • CCPA • SOC 2 • WCAG AA</p>
               <div className="flex flex-wrap gap-3 text-xs text-slate-500">
-                <a href="/privacy" className="hover:text-[#17B5B5]">
+                <a href="/privacy" className="hover:text-brand-teal">
                   Privacy Policy
                 </a>
-                <a href="/terms" className="hover:text-[#17B5B5]">
+                <a href="/terms" className="hover:text-brand-teal">
                   Terms of Service
                 </a>
-                <a href="mailto:security@cardivya.com" className="hover:text-[#17B5B5]">
+                <a href="mailto:security@cardivya.com" className="hover:text-brand-teal">
                   security@cardivya.com
                 </a>
               </div>
