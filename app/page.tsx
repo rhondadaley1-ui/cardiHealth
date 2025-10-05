@@ -1,5 +1,6 @@
 import MainNav from './components/MainNav'
 import WaitlistForm from './components/WaitlistForm'
+import { MicrophoneIcon } from './components/icons'
 
 const heroImageUrl =
   "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=80"
@@ -83,32 +84,35 @@ export default function Home() {
         <section className="relative overflow-hidden" id="top">
           <div
             className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url(${heroImageUrl})` }}
+            style={{ backgroundImage: `url(${heroImageUrl})`, filter: 'brightness(1.12) saturate(1.08)' }}
             role="presentation"
           />
-          <div className="absolute inset-0 bg-slate-900/65" aria-hidden />
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-slate-900/60 via-slate-900/40 to-slate-900/15"
+            aria-hidden
+          />
           <div className="relative mx-auto flex max-w-6xl flex-col gap-12 px-4 py-24 md:flex-row md:items-center md:py-32">
             <div className="max-w-2xl text-white">
               <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-brand-blush">
                 Your Heart's Intelligent Guardian
               </p>
-              <h1 className="text-4xl font-semibold leading-tight text-white md:text-6xl">
+              <h1 className="text-4xl font-semibold leading-tight text-white drop-shadow-[0_20px_45px_rgba(10,10,10,0.45)] md:text-6xl">
                 Heart Health, Personally Tailored
               </h1>
-              <p className="mt-6 text-lg text-slate-100 md:text-xl">
+              <p className="mt-6 text-lg text-slate-100 drop-shadow-[0_12px_35px_rgba(10,10,10,0.4)] md:text-xl">
                 Personalized transformative cardiovascular health management powered by AI, clinical expertise,
                 and compassionate coaching designed to help you stay ahead of risk.
               </p>
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
                 <a
                   href="/risk-calculator"
-                  className="inline-flex items-center justify-center rounded-full bg-brand-teal px-8 py-3 text-base font-semibold text-white shadow-brand-lg transition-transform hover:-translate-y-0.5 hover:bg-brand-teal-dark"
+                  className="inline-flex items-center justify-center rounded-full bg-brand-teal px-8 py-3 text-base font-semibold text-white shadow-brand-lg transition-transform hover:-translate-y-0.5 hover:bg-brand-teal-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
                 >
                   Calculate Your Risk
                 </a>
                 <a
                   href="#waitlist"
-                  className="inline-flex items-center justify-center rounded-full border-2 border-brand-coral px-8 py-3 text-base font-semibold text-white transition-colors hover:bg-brand-coral/10"
+                  className="inline-flex items-center justify-center rounded-full border-2 border-brand-coral px-8 py-3 text-base font-semibold text-brand-coral transition-colors hover:bg-brand-coral hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-coral/50"
                 >
                   Join the Waitlist
                 </a>
@@ -170,14 +174,23 @@ export default function Home() {
                 engine adapts as your biomarkers, behaviors, and lab results change—guiding you toward measurable
                 improvement week after week.
               </p>
-              <ul className="mt-6 space-y-3 text-slate-700">
-                <li>• AI-powered analytics predict emerging cardiovascular risk.</li>
-                <li>• Personalized recommendations nudge sustainable lifestyle change.</li>
-                <li>• Care teams collaborate via secure telemedicine integrations.</li>
+              <ul className="mt-6 space-y-4 text-slate-700">
+                <li className="flex items-start gap-3 text-base leading-relaxed">
+                  <span aria-hidden className="mt-2 inline-flex h-2.5 w-2.5 flex-none rounded-full bg-brand-coral" />
+                  <span>AI-powered analytics predict emerging cardiovascular risk.</span>
+                </li>
+                <li className="flex items-start gap-3 text-base leading-relaxed">
+                  <span aria-hidden className="mt-2 inline-flex h-2.5 w-2.5 flex-none rounded-full bg-brand-coral" />
+                  <span>Personalized recommendations nudge sustainable lifestyle change.</span>
+                </li>
+                <li className="flex items-start gap-3 text-base leading-relaxed">
+                  <span aria-hidden className="mt-2 inline-flex h-2.5 w-2.5 flex-none rounded-full bg-brand-coral" />
+                  <span>Care teams collaborate via secure telemedicine integrations.</span>
+                </li>
               </ul>
             </div>
             <div className="rounded-3xl border border-brand-seafoam bg-brand-mist p-8 shadow-sm">
-              <h4 className="text-xl font-semibold text-brand-teal">Cardivya Impact</h4>
+              <h4 className="text-xl font-semibold text-brand-coral">Cardivya Impact</h4>
               <dl className="mt-6 grid grid-cols-1 gap-6 text-slate-700 sm:grid-cols-2">
                 <div>
                   <dt className="text-sm uppercase tracking-wide text-slate-500">Lab Sync</dt>
@@ -210,7 +223,14 @@ export default function Home() {
         </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {featureHighlights.map((feature) => (
-            <div key={feature.title} className="rounded-2xl border border-brand-seafoam bg-white p-6 shadow-sm">
+            <div
+              key={feature.title}
+              className="group rounded-2xl border border-brand-seafoam bg-white p-6 shadow-sm transition-shadow hover:shadow-lg"
+            >
+              <span
+                aria-hidden
+                className="mb-4 inline-flex h-1 w-12 rounded-full bg-brand-coral transition-colors group-hover:bg-brand-coral-deep"
+              />
               <h4 className="text-xl font-semibold text-slate-900">{feature.title}</h4>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">{feature.description}</p>
             </div>
@@ -318,38 +338,66 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid gap-8 md:grid-cols-3">
             <div>
-              <a className="text-2xl font-semibold text-brand-teal" href="#top">
+              <a
+                className="text-2xl font-semibold text-brand-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal/40"
+                href="#top"
+              >
                 Cardivya
               </a>
-              <p className="mt-3 text-sm text-slate-600">Your Heart&apos;s Intelligent Guardian</p>
+              <p className="mt-3 text-base font-semibold text-brand-teal-deep">Your Heart&apos;s Intelligent Guardian</p>
+              <span aria-hidden className="mt-2 inline-flex h-1 w-12 rounded-full bg-brand-coral" />
               <p className="mt-4 text-xs text-slate-500">© {new Date().getFullYear()} Cardivya. All rights reserved.</p>
             </div>
             <div className="grid grid-cols-2 gap-4 text-sm text-slate-600">
               <div className="space-y-2">
-                <a href="#blog" className="block hover:text-brand-teal">
+                <a
+                  href="#blog"
+                  className="block hover:text-brand-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal/40"
+                >
                   Blog
                 </a>
-                <a href="/risk-calculator" className="block hover:text-brand-teal">
+                <a
+                  href="/risk-calculator"
+                  className="block hover:text-brand-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal/40"
+                >
                   Risk Calculator
                 </a>
-                <a href="#integrations" className="block hover:text-brand-teal">
+                <a
+                  href="#integrations"
+                  className="block hover:text-brand-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal/40"
+                >
                   Integrations
                 </a>
-                <a href="#ai-agents" className="block hover:text-brand-teal">
+                <a
+                  href="#ai-agents"
+                  className="block hover:text-brand-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal/40"
+                >
                   AI Agents
                 </a>
               </div>
               <div className="space-y-2">
-                <a href="#founders" className="block hover:text-brand-teal">
+                <a
+                  href="#founders"
+                  className="block hover:text-brand-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal/40"
+                >
                   Meet the Founders
                 </a>
-                <a href="#waitlist" className="block hover:text-brand-teal">
+                <a
+                  href="#waitlist"
+                  className="block hover:text-brand-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal/40"
+                >
                   Join Waitlist
                 </a>
-                <a href="/api/health" className="block hover:text-brand-teal">
+                <a
+                  href="/api/health"
+                  className="block hover:text-brand-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal/40"
+                >
                   API Health
                 </a>
-                <a href="https://github.com/dhstx/cardiHealth" className="block hover:text-brand-teal">
+                <a
+                  href="https://github.com/dhstx/cardiHealth"
+                  className="block hover:text-brand-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal/40"
+                >
                   GitHub
                 </a>
               </div>
@@ -358,18 +406,27 @@ export default function Home() {
               <p className="font-semibold text-slate-900">Compliance</p>
               <p>HIPAA • GDPR • CCPA • SOC 2 • WCAG AA</p>
               <div className="flex flex-wrap gap-3 text-xs text-slate-500">
-                <a href="/privacy" className="hover:text-brand-teal">
+                <a
+                  href="/privacy"
+                  className="hover:text-brand-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal/40"
+                >
                   Privacy Policy
                 </a>
-                <a href="/terms" className="hover:text-brand-teal">
+                <a
+                  href="/terms"
+                  className="hover:text-brand-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal/40"
+                >
                   Terms of Service
                 </a>
-                <a href="mailto:security@cardivya.com" className="hover:text-brand-teal">
+                <a
+                  href="mailto:security@cardivya.com"
+                  className="hover:text-brand-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal/40"
+                >
                   security@cardivya.com
                 </a>
               </div>
               <div className="flex items-center gap-2 text-xs text-slate-500">
-                <span aria-hidden>🎙️</span>
+                <MicrophoneIcon className="h-4 w-4 text-brand-coral" />
                 <span id="podcast">Podcast coming soon — stories of courage, care, and cardiac breakthroughs.</span>
               </div>
             </div>
